@@ -7,3 +7,6 @@
 
 ## 本地构建
 运行 `npm ci` 和 `sh build.sh`，用 `python3 -m http.server -d docs` 预览。Pages 使用 main 分支 docs 目录。
+
+## Gatekeeper One 链下搜索
+[打开专用操作页](https://brandonwilliams33.github.io/gasline/gatekeeper.html)。该页面针对已部署的 GatekeeperOneAttacker，通过钱包提供的 Sepolia 节点调用 `eth_call`。以 128 个候选值为一批模拟完整的 8191 个余数，找到值后只发送一次 `attack(target, gasValue, 1)` 交易。模拟不会修改链上状态。发送前仍由钱包展示和确认费用。
