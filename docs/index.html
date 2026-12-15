@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Gasline · Solidity 断点分析</title><link rel="stylesheet" href="app.css"><body>
+<header><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#2659ed"/><path d="M6 19h6l5-10 3 18 5-10h5" stroke="white" stroke-width="3" fill="none" stroke-linejoin="round"/></svg><strong>Gasline</strong><span class="sub">Solidity 断点分析</span><i></i><button id="help">使用说明</button><a href="https://github.com/brandonwilliams33/gasline" target="_blank" rel="noopener">GitHub ↗</a><button id="run">▶　运行分析</button></header>
+<main><section><nav><b class="file">◇　Input.sol</b><i></i><button id="example">载入示例</button><button id="open">↑ 导入 .sol</button><input type="file" hidden id="upload" accept=".sol,.txt"></nav>
+<textarea id="editor"></textarea>
+<footer><span id="num"></span><button id="clear">清空断点</button><i></i>点击行号设置断点</footer></section>
+<section><nav><b>调用配置</b><i></i><small>solc 0.8.30 · Cancun</small></nav>
+<article><select id="method" aria-label="合约与函数"></select>
+<label id="ctor">构造参数<input id="construct" value="[]"></label>
+<label id="arg">函数参数<input id="params" value="[8]"></label>
+<details><summary>执行环境</summary><label>Gas 上限<input id="limit" value="3000000"></label><label>转入金额 (wei)<input id="value" value="0"></label></details></article>
+<nav><b>Gas 轨迹</b><i></i><small id="status"></small></nav><div id="trace"></div></section></main>
+<dialog><button id="close">关闭</button><h2>如何读懂这条轨迹</h2><p>粘贴或导入单文件 Solidity 合约，点击行号设置断点。选择函数，按 ABI 顺序输入 JSON 数组，例如 [8]。大整数用双引号包裹。按 ⌘ / Ctrl + Enter 运行。</p><p>每次在浏览器内重新部署，构造时不转账。调用者为 0x1111111111111111111111111111111111111111。无链上状态，不连接钱包。请先合并外部依赖。</p><p>根据源码映射，在顶层调用进入所选行的首条指令执行前读取剩余 Gas。只识别单行映射，连续同一行合并。循环可多次命中，跳过的分支或无独立映射的行可能不命中。最多显示前 500 次。</p><p>区间消耗等于相邻读数之差，包含区间内的子调用。总量为函数调用的执行成本，不计部署、交易基础费和退款。与直接执行 gasleft() 的读数可能不同。</p></dialog>
+<script src="app.js"></script></body></html>
