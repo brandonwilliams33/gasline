@@ -2,7 +2,6 @@ import {VM} from '@ethereumjs/vm'
 import {Address,Account,hexToBytes} from '@ethereumjs/util'
 import {Common,Chain,Hardfork} from '@ethereumjs/common'
 import {Interface,concat} from 'ethers'
-importScripts('./soljson.js')
 let compiled
 const compile=self.Module.cwrap('solidity_compile','string',['string','number','number'])
 function args(s){

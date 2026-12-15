@@ -1,3 +1,5 @@
+import {loadRuntime,progress} from './loader.js'
+let generation=0
 import CM from 'codemirror'
 import 'codemirror/lib/codemirror.css'
 import 'codemirror/mode/clike/clike'
@@ -38,6 +40,7 @@ function message(t,s='待运行'){
  $('trace').textContent=t;$('status').textContent=s
 }
 function stop(){
+ generation++
  clearTimeout(timer);worker?.terminate();worker=null;running=false;$('run').textContent='▶　运行分析'
 }
 function stale(){if(running)stop();message('点击「运行分析」更新轨迹')}
@@ -56,9 +59,19 @@ function dispatch(d){
  timer=setTimeout(()=>{stop();message('执行超时，请减少循环次数或检查代码','超时')},30000)
  worker.postMessage(d)
 }
-function compile(auto){
+async function compile(auto){
  clearTimeout(delay);stop()
- worker=new Worker('engine.js')
+ const id=generation
+ running=true;$('run').textContent='■　停止'
+ const tick=()=>{if(id===generation)message(progress(),'加载中')}
+ tick()
+ const interval=setInterval(tick,250)
+ try{
+ const url=await loadRuntime()
+ if(id!==generation)return
+ worker=new Worker(url)
+ }catch(e){if(id===generation){stop();message(e.message,'加载失败')}return}
+ finally{clearInterval(interval)}
  worker.onerror=e=>{stop();message(e.message||'请重新加载页面','加载失败')}
  worker.onmessage=({data:d})=>{
  clearTimeout(timer);running=false;$('run').textContent='▶　运行分析'
